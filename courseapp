@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get Your App on the App Store - The Vibe Coding Course of the Century</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #2a2a2a;
+            background-image: 
+                radial-gradient(circle at 25% 25%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 75% 25%, rgba(255,255,255,0.03) 1px, transparent 1px),
+                radial-gradient(circle at 25% 75%, rgba(255,255,255,0.03) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1f1f1f 100%);
+            background-size: 60px 60px, 80px 80px, 100px 100px, 120px 120px, 100% 100%;
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse at center, rgba(99, 102, 241, 0.1) 0%, rgba(99, 102, 241, 0.05) 50%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 30px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .main-headline {
+            font-size: clamp(3rem, 8vw, 5rem);
+            font-weight: 900;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff, #e0e7ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 4px 20px rgba(0,0,0,0.3);
+        }
+
+        .sub-headline {
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            color: #a5b4fc;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+
+        .guarantee-box {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05));
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            margin: 40px 0;
+            text-align: center;
+        }
+
+        .guarantee-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #10b981;
+            margin-bottom: 10px;
+        }
+
+        .guarantee-subtext {
+            color: #a5b4fc;
+            font-size: 0.9rem;
+        }
+
+        .waitlist-form {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            margin: 50px 0;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .form-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            color: #ffffff;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: rgba(255, 255, 255, 0.08);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .form-input::placeholder {
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .cta-button {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            border: none;
+            border-radius: 10px;
+            color: white;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(99, 102, 241, 0.4);
+        }
+
+        .features {
+            padding: 100px 0;
+            background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.02) 50%, transparent 100%);
+        }
+
+        .features-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 60px;
+            background: linear-gradient(135deg, #ffffff, #a5b4fc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-bottom: 80px;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(99, 102, 241, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .feature-description {
+            color: #a5b4fc;
+            font-size: 0.95rem;
+        }
+
+        .course-structure {
+            padding: 80px 0;
+        }
+
+        .structure-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .sections {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+        }
+
+        .section-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.1), rgba(139, 92, 246, 0.05));
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            color: #a5b4fc;
+        }
+
+        .section-items {
+            list-style: none;
+        }
+
+        .section-items li {
+            padding: 8px 0;
+            padding-left: 20px;
+            position: relative;
+        }
+
+        .section-items li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+
+        .social-proof {
+            padding: 80px 0;
+            text-align: center;
+            background: linear-gradient(180deg, transparent 0%, rgba(99, 102, 241, 0.05) 50%, transparent 100%);
+        }
+
+        .proof-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 40px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: #6366f1;
+            display: block;
+        }
+
+        .stat-label {
+            color: #a5b4fc;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .final-cta {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .final-cta-text {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+        }
+
+        .urgency-text {
+            color: #f59e0b;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 0 15px;
+            }
+            
+            .waitlist-form {
+                padding: 30px 20px;
+            }
+            
+            .sections {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .success-message {
+            display: none;
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1), rgba(16, 185, 129, 0.05));
+            border: 2px solid rgba(34, 197, 94, 0.3);
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            color: #10b981;
+            font-weight: 600;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="badge">The Vibe Coding Course of the Century</div>
+                <h1 class="main-headline">Get Your App on the App Store</h1>
+                <p class="sub-headline">Build & Launch Your Dream Mobile App Using AI - No Coding Required</p>
+                
+                <div class="guarantee-box">
+                    <div class="guarantee-text">💯 100% Money-Back Guarantee</div>
+                    <div class="guarantee-subtext">We personally ensure every student gets their app on the App Store or your money back</div>
+                </div>
+
+                <div class="waitlist-form">
+                    <h3 class="form-title">Join the Waitlist Now</h3>
+                    <form id="waitlistForm">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Your Full Name" required id="name">
+                        </div>
+                        <div class="form-group">
+                            <input type="email" class="form-input" placeholder="Your Email Address" required id="email">
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="Your App Idea (Optional)" id="appIdea">
+                        </div>
+                        <button type="submit" class="cta-button">Secure My Spot</button>
+                    </form>
+                    <div class="success-message" id="successMessage">
+                        🎉 You're in! We'll notify you when the course launches. Get ready to build your dream app!
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="features">
+        <div class="container">
+            <h2 class="features-title">Why This Course Changes Everything</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🤖</div>
+                    <h3 class="feature-title">AI-Powered Development</h3>
+                    <p class="feature-description">Use cutting-edge AI to generate your entire mobile app without writing a single line of code. Just describe what you want and watch it come to life.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🎯</div>
+                    <h3 class="feature-title">From Idea to App Store</h3>
+                    <p class="feature-description">Complete end-to-end process from brainstorming your app idea to successfully publishing on both iOS and Android app stores.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">🔒</div>
+                    <h3 class="feature-title">Production-Ready Features</h3>
+                    <p class="feature-description">Learn to add databases, authentication, payments, security checks, and all the features real apps need to succeed.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3 class="feature-title">Personal Support</h3>
+                    <p class="feature-description">We don't just teach - we personally help ensure every single student successfully publishes their app. You won't be alone.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">⚡</div>
+                    <h3 class="feature-title">Beginner to Advanced</h3>
+                    <p class="feature-description">Start with zero experience and progress to advanced cloud integrations. Perfect for complete beginners and those wanting to level up.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3 class="feature-title">Monetization Ready</h3>
+                    <p class="feature-description">Learn to integrate payment systems, subscriptions, and monetization strategies to turn your app into a revenue stream.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="course-structure">
+        <div class="container">
+            <h2 class="structure-title">Complete Course Breakdown</h2>
+            <div class="sections">
+                <div class="section-card">
+                    <h3 class="section-title">🔰 Beginner Section</h3>
+                    <ul class="section-items">
+                        <li>Coming up with winning app ideas</li>
+                        <li>Writing your first AI prompts effectively</li>
+                        <li>Generating and editing your app interface</li>
+                        <li>Basic app functionality and navigation</li>
+                        <li>Testing your app on devices</li>
+                        <li>App store preparation and submission</li>
+                        <li>Basic security and performance checks</li>
+                    </ul>
+                </div>
+                
+                <div class="section-card">
+                    <h3 class="section-title">🚀 Advanced Section</h3>
+                    <ul class="section-items">
+                        <li>Cloud code integration and APIs</li>
+                        <li>Database design and management</li>
+                        <li>User authentication and security</li>
+                        <li>Payment processing and subscriptions</li>
+                        <li>Advanced app features and animations</li>
+                        <li>Performance optimization techniques</li>
+                        <li>Analytics and user tracking</li>
+                        <li>Advanced App Store optimization</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="social-proof">
+        <div class="container">
+            <h2 class="proof-title">Join Thousands Building Their Dream Apps</h2>
+            <p style="font-size: 1.1rem; color: #a5b4fc; margin-bottom: 40px;">
+                The AI app development revolution is here. Don't get left behind while others build the next big apps.
+            </p>
+            
+            <div class="stats">
+                <div class="stat">
+                    <span class="stat-number">10,000+</span>
+                    <span class="stat-label">Waitlist Members</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">95%</span>
+                    <span class="stat-label">Success Rate</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">0</span>
+                    <span class="stat-label">Coding Required</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number">100%</span>
+                    <span class="stat-label">Money Back Guarantee</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="final-cta">
+        <div class="container">
+            <h2 class="final-cta-text">Your App Empire Starts Here</h2>
+            <p class="urgency-text">⏰ Early Bird Pricing Ends Soon - Lock In Your Spot Now</p>
+            
+            <div class="waitlist-form">
+                <h3 class="form-title">Last Chance - Join Now</h3>
+                <form id="finalWaitlistForm">
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Your Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Your Email Address" required>
+                    </div>
+                    <button type="submit" class="cta-button">I'm Ready To Build My App</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Waitlist form functionality
+        const forms = document.querySelectorAll('form');
+        
+        forms.forEach(form => {
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(form);
+                const name = form.querySelector('input[type="text"]').value;
+                const email = form.querySelector('input[type="email"]').value;
+                
+                // Simple validation
+                if (!name || !email) {
+                    alert('Please fill in all required fields');
+                    return;
+                }
+                
+                // Simulate form submission
+                const submitButton = form.querySelector('.cta-button');
+                const originalText = submitButton.textContent;
+                
+                submitButton.textContent = 'Adding you to waitlist...';
+                submitButton.disabled = true;
+                
+                // Simulate API call
+                setTimeout(() => {
+                    // Show success message
+                    const successMessage = form.parentNode.querySelector('.success-message') || 
+                                         document.getElementById('successMessage');
+                    
+                    if (successMessage) {
+                        form.style.display = 'none';
+                        successMessage.style.display = 'block';
+                    } else {
+                        alert('🎉 Success! You\'re on the waitlist. We\'ll notify you when the course launches!');
+                        form.reset();
+                        submitButton.textContent = originalText;
+                        submitButton.disabled = false;
+                    }
+                }, 1500);
+            });
+        });
+
+        // Add smooth scrolling for better UX
+        document.addEventListener('DOMContentLoaded', function() {
+            // Animate elements on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all cards and sections
+            document.querySelectorAll('.feature-card, .section-card, .waitlist-form').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+
+        // Add some interactive elements
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px) scale(1.02)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-5px) scale(1)';
+            });
+        });
+    </script>
+</body>
+</html>
